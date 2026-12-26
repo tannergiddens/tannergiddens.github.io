@@ -159,20 +159,19 @@
           titleGroup.appendChild(createEl("h3", "entry-title", project.title));
 
           const links = project.links || {};
-          const demoUrl = safeUrl(links.demo);
-          const repoUrl = safeUrl(links.repo);
-          if (demoUrl || repoUrl) {
+          const linkItems = [
+            { url: safeUrl(links.demo), label: links.demoLabel || "Live ↗" },
+            { url: safeUrl(links.repo), label: links.repoLabel || "GitHub ↗" },
+            { url: safeUrl(links.pr), label: links.prLabel || "PR ↗" }
+          ].filter(function (item) {
+            return Boolean(item.url);
+          });
+
+          if (linkItems.length > 0) {
             const linkGroup = createEl("span", "entry-links");
-            if (demoUrl) {
-              const a = createEl("a", "", "Live ↗");
-              a.href = demoUrl;
-              a.target = "_blank";
-              a.rel = "noopener noreferrer";
-              linkGroup.appendChild(a);
-            }
-            if (repoUrl) {
-              const a = createEl("a", "", "GitHub ↗");
-              a.href = repoUrl;
+            for (const item of linkItems) {
+              const a = createEl("a", "", item.label);
+              a.href = item.url;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
               linkGroup.appendChild(a);

@@ -17,7 +17,7 @@
       "graduation": "December 2026",
       "graduationDate": "2026-12-15"
     },
-    "bio": "Software Engineering graduate focused on building reliable full-stack applications, real-time web systems, and clean backend APIs with C#/.NET, Python/FastAPI, React, and TypeScript.",
+    "bio": "Software Engineering graduate focused on building reliable full-stack applications, real-time web systems, and statically typed backend engines with C#/.NET 10, Python/FastAPI, React, and TypeScript.",
     "links": {
       "phone": "(478) 918-7131",
       "email": "tannergiddens123@gmail.com",
@@ -32,32 +32,39 @@
     {
       "category": "Languages",
       "items": [
-        "Java",
         "C#",
         "Python",
         "TypeScript",
         "JavaScript",
+        "Java",
         "SQL"
       ]
     },
     {
       "category": "Frameworks & Backend",
       "items": [
-        ".NET",
+        ".NET 10 (ASP.NET Core)",
+        "EF Core",
         "FastAPI",
-        "React",
         "SQLAlchemy 2.0",
-        "SignalR"
+        "Pydantic AI",
+        "React 19",
+        "SignalR",
+        "Tailwind CSS"
       ]
     },
     {
-      "category": "DevOps & Tooling",
+      "category": "Testing, Data & DevOps",
       "items": [
+        "SQLite (WAL)",
+        "xUnit",
+        "Pytest",
         "Docker",
         "Docker Compose",
-        "Git / GitHub Actions",
+        "NGINX",
+        "GitHub Actions",
         "Pre-commit",
-        "Pytest"
+        "Pyright"
       ]
     }
   ],
@@ -66,52 +73,67 @@
       "id": "mudhen-release-management",
       "title": "Mudhen Games Release Management Application",
       "term": "Fall 2026",
-      "role": "Lead Full-Stack Developer & Architect",
-      "category": "Industry Project",
+      "role": "Team Lead & Lead Full-Stack Architect",
+      "category": "Industry Capstone (Mudhen Games)",
       "featured": true,
-      "summary": "Client industry engagement delivering a browser-based studio release management platform for Mudhen Games.",
+      "summary": "Industry-sponsored studio release orchestration platform built for Mudhen Games and presented at the Fall 2026 KSU Computing Showcase (C-Day); production codebase hosted in a private sponsor repository.",
       "highlights": [
-        "Architected a full-stack platform using a C#/.NET backend, React/TypeScript frontend, and SignalR for real-time state synchronization.",
-        "Built automated Trello board importing to convert studio workflows into structured release milestones.",
-        "Containerized the full stack with Docker Compose and managed repository governance, branch protection, and client handoff documentation."
+        "Led a 6-person capstone team and authored 79 of 84 attributed commits architecting an ASP.NET Core (.NET 10) Web API, EF Core + SQLite WAL persistence layer, and React 19/TypeScript single-window workspace, earning 100% Milestone 3 sponsor approval.",
+        "Engineered real-time multi-user Kanban synchronization (< 50ms broadcast latency) via ASP.NET Core SignalR alongside release milestone countdowns, SemVer build stamping, and automated overdue detection.",
+        "Integrated Trello board synchronization (authenticated attachment caching/proxying and checklist resolution), Steamworks Partner telemetry (live DAU, unit sales, refund rates, revenue), and Discord rich-embed patch broadcasts with persistent audit logs.",
+        "Implemented 3-tier RBAC (Admin, Editor, Viewer) with salted PBKDF2 password hashing, HTTP-only JWT cookies, and IP brute-force rate limiting; authored 230+ xUnit/WebApplicationFactory integration tests and containerized deployment with Docker Compose and NGINX."
       ],
       "stack": [
         "C#",
-        ".NET",
-        "React",
+        ".NET 10",
+        "EF Core",
+        "SQLite WAL",
+        "React 19",
         "TypeScript",
+        "Tailwind CSS",
         "SignalR",
+        "xUnit",
         "Docker Compose",
-        "Trello API"
+        "NGINX"
       ],
       "links": {
-        "demo": null,
-        "repo": "https://github.com/SWEGroupMudhen/Mudhen-Games-Release-Management-Application"
+        "demo": "https://tannergiddens.github.io/mudhen-cday/",
+        "demoLabel": "Showcase ↗",
+        "repo": "https://github.com/tannergiddens/mudhen-cday"
       }
     },
     {
       "id": "syda-web-platform",
-      "title": "Syda Synthetic Data Generation Platform",
+      "title": "Syda Synthetic Data Generation Platform & Studio",
       "term": "Fall 2026",
-      "role": "Full-Stack & Backend Contributor",
-      "category": "Open-Source Capstone Extension",
+      "role": "Full-Stack & Core Engine Contributor, Documentation Lead",
+      "category": "Open-Source Capstone (syda-ai/syda)",
       "featured": true,
-      "summary": "Open-source capstone extension (feat/web-platform) adding a web platform to the Syda synthetic data generation framework.",
+      "summary": "Shipped 11 commits (+4,670 / -716 LOC across 51 files) merged upstream into syda-ai/syda (PR #58) for the Syda 1.0 scenario engine and self-hosted FastAPI/React Studio.",
       "highlights": [
-        "Modernized database models to SQLAlchemy 2.0 DeclarativeBase and Mapped type annotations with timezone-aware UTC timestamps.",
-        "Refactored package-relative imports and FastAPI backend services for maintainability and cleaner API boundaries.",
-        "Configured pre-commit hooks and pytest unit test suites to strengthen code quality and regression checks."
+        "Engineered a causal finite state machine, multi-table temporal order validator, and 17-node AST-restricted expression evaluator in syda.scenarios (+1,788 LOC), enforcing cross-table lifecycle invariants while eliminating eval() code-execution risks.",
+        "Upgraded the Pydantic AI scenario agent and FastAPI generation APIs to auto-compile plain-English business rules into branching workflow paths and surface structured row-level violation diagnostics in the React/TypeScript Studio UI.",
+        "Migrated 7 ORM tables to SQLAlchemy 2.0 DeclarativeBase and Mapped type annotations with timezone-aware UTC timestamps, refactored 15 FastAPI modules to package-relative imports (0 Pyright errors), and built persistent light/dark/system Studio theming.",
+        "Authored 36 pytest unit and integration tests (+1,759 LOC), configured pre-commit quality hooks, and set up matrix GitHub Actions CI across core and backend test suites.",
+        "Served as lead technical writer across all capstone engineering deliverables, authoring requirements, system architecture, verification, and upstream maintainer handoff documentation."
       ],
       "stack": [
         "Python",
         "FastAPI",
         "SQLAlchemy 2.0",
+        "Pydantic AI",
+        "React",
+        "TypeScript",
         "Pytest",
+        "Pyright",
+        "GitHub Actions",
         "Pre-commit"
       ],
       "links": {
         "demo": null,
-        "repo": "https://github.com/syda-ai/syda"
+        "repo": "https://github.com/syda-ai/syda",
+        "pr": "https://github.com/syda-ai/syda/pull/58",
+        "prLabel": "Merged PR #58 ↗"
       }
     }
   ]
