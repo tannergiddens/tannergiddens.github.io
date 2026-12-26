@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Tanner Giddens — Software Engineer portfolio featuring full-stack, backend, and open-source projects.">
+  <title>Tanner Giddens — Software Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="status-pill" id="availability-pill" hidden>
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="availability-text"></span>
+      </div>
+      <h1 class="site-title" id="profile-name">Tanner Giddens</h1>
+      <p class="site-headline" id="profile-headline">Software Engineer</p>
+      <p class="site-bio" id="profile-bio"></p>
+      <div class="meta-row" id="profile-meta"></div>
+      <nav class="contact-links" id="contact-links" aria-label="Contact and profiles"></nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="projects-heading">Featured Projects</h2>
+        <span class="section-count" id="projects-count"></span>
+      </div>
+      <div id="projects-list" class="projects-list" aria-live="polite">
+        <p class="state-message">Loading projects...</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="skills-heading">Technical Stack</h2>
+      </div>
+      <div id="skills-grid" class="skills-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">Tanner Giddens</span>
+      <span id="footer-meta"></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function safeUrl(value) {
+        if (typeof value !== "string" || !value.trim()) {
+          return null;
+        }
+        try {
+          const parsed = new URL(value, window.location.href);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "mailto:") {
+            return parsed.href;
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function createEl(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined && text !== null) el.textContent = text;
+        return el;
+      }
+
+      function renderProfile(profile) {
+        document.title = profile.name + " — " + (profile.headline || "Software Engineer");
+        document.getElementById("profile-name").textContent = profile.name;
+        document.getElementById("profile-headline").textContent = profile.headline || "";
+        document.getElementById("profile-bio").textContent = profile.bio || "";
+
+        if (profile.availability) {
+          document.getElementById("availability-text").textContent = profile.availability;
+          document.getElementById("availability-pill").hidden = false;
+        }
+
+        const metaRow = document.getElementById("profile-meta");
+        metaRow.replaceChildren();
+        if (profile.education) {
+          const edu = profile.education;
+          metaRow.appendChild(createEl("span", "", edu.degree + ", " + edu.institution + " · " + edu.graduation));
+        }
+        if (profile.location) {
+          metaRow.appendChild(createEl("span", "", profile.location));
+        }
+
+        const linksNav = document.getElementById("contact-links");
+        linksNav.replaceChildren();
+        const links = profile.links || {};
+        const entries = [
+          { label: "Email", href: links.email ? "mailto:" + links.email : null, primary: true },
+          { label: "GitHub", href: links.github },
+          { label: "LinkedIn", href: links.linkedin },
+          { label: "Portfolio Repo", href: links.portfolioRepo }
+        ];
+
+        for (const item of entries) {
+          const url = safeUrl(item.href);
+          if (!url) continue;
+          const a = createEl("a", item.primary ? "link-btn link-btn--primary" : "link-btn", item.label);
+          a.href = url;
+          if (url.startsWith("http")) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+          linksNav.appendChild(a);
+        }
+
+        document.getElementById("footer-copy").textContent = "© " + new Date().getFullYear() + " " + profile.name;
+      }
+
+      function renderProjects(projects) {
+        const container = document.getElementById("projects-list");
+        const countEl = document.getElementById("projects-count");
+        container.replaceChildren();
+
+        if (!Array.isArray(projects) || projects.length === 0) {
+          container.appendChild(createEl("p", "state-message", "No projects listed yet."));
+          countEl.textContent = "0 projects";
+          return;
+        }
+
+        countEl.textContent = projects.length + (projects.length === 1 ? " project" : " projects");
+
+        for (const project of projects) {
+          const card = createEl("article", "project-card");
+
+          const top = createEl("div", "project-top");
+          top.appendChild(createEl("h3", "project-title", project.title));
+          if (project.term) {
+            top.appendChild(createEl("span", "project-term", project.term));
+          }
+          card.appendChild(top);
+
+          const metaParts = [project.role, project.category].filter(Boolean);
+          if (metaParts.length > 0) {
+            card.appendChild(createEl("p", "project-meta", metaParts.join(" · ")));
+          }
+
+          if (project.summary) {
+            card.appendChild(createEl("p", "project-summary", project.summary));
+          }
+
+          if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+            const list = createEl("ul", "project-highlights");
+            for (const point of project.highlights) {
+              list.appendChild(createEl("li", "", point));
+            }
+            card.appendChild(list);
+          }
+
+          if (Array.isArray(project.stack) && project.stack.length > 0) {
+            const tags = createEl("ul", "tag-list");
+            tags.setAttribute("aria-label", "Technologies used");
+            for (const tech of project.stack) {
+              tags.appendChild(createEl("li", "tag", tech));
+            }
+            card.appendChild(tags);
+          }
+
+          const links = project.links || {};
+          const demoUrl = safeUrl(links.demo);
+          const repoUrl = safeUrl(links.repo);
+          if (demoUrl || repoUrl) {
+            const linkRow = createEl("div", "project-links");
+            if (demoUrl) {
+              const a = createEl("a", "", "Live Demo / Showcase ↗");
+              a.href = demoUrl;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              linkRow.appendChild(a);
+            }
+            if (repoUrl) {
+              const a = createEl("a", "", "Repository ↗");
+              a.href = repoUrl;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              linkRow.appendChild(a);
+            }
+            card.appendChild(linkRow);
+          }
+
+          container.appendChild(card);
+        }
+      }
+
+      function renderSkills(skills) {
+        const grid = document.getElementById("skills-grid");
+        grid.replaceChildren();
+
+        if (!Array.isArray(skills) || skills.length === 0) {
+          return;
+        }
+
+        for (const group of skills) {
+          const box = createEl("div", "skill-group");
+          box.appendChild(createEl("h3", "skill-category", group.category));
+          const list = createEl("ul", "tag-list");
+          for (const item of group.items || []) {
+            list.appendChild(createEl("li", "tag", item));
+          }
+          box.appendChild(list);
+          grid.appendChild(box);
+        }
+      }
+
+      async function loadPortfolio() {
+        try {
+          const response = await fetch("projects.json", { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          const data = await response.json();
+          if (data.profile) renderProfile(data.profile);
+          renderProjects(data.projects);
+          renderSkills(data.skills);
+          if (data.lastUpdated) {
+            document.getElementById("footer-meta").textContent = "Updated " + data.lastUpdated;
+          }
+        } catch (err) {
+          const container = document.getElementById("projects-list");
+          container.replaceChildren(
+            createEl(
+              "p",
+              "state-message state-message--error",
+              "Unable to load projects.json (" + (err && err.message ? err.message : "unknown error") + "). Serve this directory over HTTP or view on GitHub Pages."
+            )
+          );
+        }
+      }
+
+      loadPortfolio();
+    })();
+  </script>
+</body>
+</html>

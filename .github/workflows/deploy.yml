@@ -1,0 +1,73 @@
+name: Deploy Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate projects.json
+        run: |
+          python3 -m json.tool projects.json > /dev/null
+          python3 - <<'PY'
+          import json
+
+          with open("projects.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          for key in ("profile", "skills", "projects"):
+              assert key in data, f"Missing required key: {key}"
+
+          assert isinstance(data["projects"], list) and len(data["projects"]) > 0, (
+              "projects must be a non-empty list"
+          )
+
+          for project in data["projects"]:
+              for field in ("id", "title", "summary"):
+                  assert field in project and project[field], (
+                      f"Missing {field} in project {project}"
+                  )
+
+          print(f"Validated {len(data['projects'])} projects successfully.")
+          PY
+
+      - name: Stage static site files
+        run: |
+          mkdir -p _site
+          cp index.html styles.css projects.json _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-26",
+  "profile": {
+    "name": "Tanner Giddens",
+    "headline": "Software Engineer · Full-Stack & Backend",
+    "location": "Georgia, USA",
+    "availability": "Open to Full-Time Software Engineering Roles",
+    "targetRoles": [
+      "Backend",
+      "Frontend",
+      "Full-Stack"
+    ],
+    "education": {
+      "degree": "B.S. in Software Engineering",
+      "institution": "Kennesaw State University",
+      "graduation": "Fall 2026 (December 15, 2026)"
+    },
+    "bio": "Software Engineering graduate focused on building reliable full-stack applications, real-time web systems, and clean backend APIs with C#/.NET, Python/FastAPI, React, and TypeScript.",
+    "links": {
+      "email": "tannergiddens123@gmail.com",
+      "github": "https://github.com/tannergiddens",
+      "portfolio": "https://tannergiddens.github.io",
+      "portfolioRepo": "https://github.com/tannergiddens/tannergiddens.github.io",
+      "linkedin": "https://www.linkedin.com/in/tannergiddens"
+    }
+  },
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "Java",
+        "C#",
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL"
+      ]
+    },
+    {
+      "category": "Frameworks & Backend",
+      "items": [
+        ".NET",
+        "FastAPI",
+        "React",
+        "SQLAlchemy 2.0",
+        "SignalR"
+      ]
+    },
+    {
+      "category": "DevOps & Tooling",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Git / GitHub Actions",
+        "Pre-commit",
+        "Pytest"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "mudhen-release-management",
+      "title": "Mudhen Games Release Management Application",
+      "term": "Fall 2026",
+      "role": "Lead Full-Stack Developer & Architect",
+      "category": "Industry Project",
+      "featured": true,
+      "summary": "Browser-based release management platform built for client Mudhen Games with real-time state updates and automated Trello workflow importing.",
+      "highlights": [
+        "Architected a full-stack platform using a C#/.NET backend, React/TypeScript frontend, and SignalR for real-time state synchronization.",
+        "Built automated Trello board importing to convert studio workflows into structured release milestones.",
+        "Containerized the full stack with Docker Compose and managed repository governance, branch protection, and client handoff documentation."
+      ],
+      "stack": [
+        "C#",
+        ".NET",
+        "React",
+        "TypeScript",
+        "SignalR",
+        "Docker Compose",
+        "Trello API"
+      ],
+      "links": {
+        "demo": "https://tannergiddens.github.io/mudhen-cday/",
+        "repo": "https://github.com/tannergiddens/mudhen-cday"
+      }
+    },
+    {
+      "id": "syda-web-platform",
+      "title": "Syda Synthetic Data Generation Platform",
+      "term": "Fall 2026",
+      "role": "Full-Stack & Backend Contributor",
+      "category": "Open-Source Capstone Extension",
+      "featured": true,
+      "summary": "Open-source capstone extension (feat/web-platform) adding a web platform to the Syda synthetic data generation framework.",
+      "highlights": [
+        "Modernized database models to SQLAlchemy 2.0 DeclarativeBase and Mapped type annotations with timezone-aware UTC timestamps.",
+        "Refactored package-relative imports and FastAPI backend services for maintainability and cleaner API boundaries.",
+        "Configured pre-commit hooks and pytest unit test suites to strengthen code quality and regression checks."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy 2.0",
+        "Pytest",
+        "Pre-commit"
+      ],
+      "links": {
+        "demo": null,
+        "repo": "https://github.com/tannergiddens"
+      }
+    }
+  ]
+}
