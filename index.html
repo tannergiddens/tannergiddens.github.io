@@ -4,52 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Tanner Giddens — Software Engineer portfolio featuring full-stack, backend, and open-source projects.">
+  <meta name="description" content="Tanner Giddens — Software Engineer. Resume and engineering projects.">
   <title>Tanner Giddens — Software Engineer</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="status-pill" id="availability-pill" hidden>
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="availability-text"></span>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="masthead-top">
+        <h1 class="name" id="profile-name">Tanner Giddens</h1>
+        <span class="location" id="profile-location"></span>
       </div>
-      <h1 class="site-title" id="profile-name">Tanner Giddens</h1>
-      <p class="site-headline" id="profile-headline">Software Engineer</p>
-      <p class="site-bio" id="profile-bio"></p>
-      <div class="meta-row" id="profile-meta"></div>
-      <nav class="contact-links" id="contact-links" aria-label="Contact and profiles"></nav>
-    </div>
-  </header>
+      <p class="headline" id="profile-headline">Software Engineer</p>
+      <nav class="contact-bar" id="contact-links" aria-label="Contact and links"></nav>
+      <p class="summary" id="profile-bio"></p>
+    </header>
 
-  <main id="main" class="container">
-    <section class="section" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 class="section-title" id="projects-heading">Featured Projects</h2>
-        <span class="section-count" id="projects-count"></span>
-      </div>
-      <div id="projects-list" class="projects-list" aria-live="polite">
-        <p class="state-message">Loading projects...</p>
-      </div>
-    </section>
+    <main id="main">
+      <section class="resume-section" id="education-section" aria-labelledby="education-heading" hidden>
+        <h2 class="section-heading" id="education-heading">Education</h2>
+        <div id="education-entry"></div>
+      </section>
 
-    <section class="section" aria-labelledby="skills-heading">
-      <div class="section-header">
-        <h2 class="section-title" id="skills-heading">Technical Stack</h2>
-      </div>
-      <div id="skills-grid" class="skills-grid" aria-live="polite"></div>
-    </section>
-  </main>
+      <section class="resume-section" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading">Projects &amp; Experience</h2>
+        <div id="projects-list" class="entry-list" aria-live="polite">
+          <p class="state-message">Loading...</p>
+        </div>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+      <section class="resume-section" aria-labelledby="skills-heading">
+        <h2 class="section-heading" id="skills-heading">Technical Skills</h2>
+        <dl id="skills-table" class="skills-table" aria-live="polite"></dl>
+      </section>
+    </main>
+
+    <footer class="sheet-footer">
       <span id="footer-copy">Tanner Giddens</span>
       <span id="footer-meta"></span>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>
     (function () {
@@ -61,13 +57,22 @@
         }
         try {
           const parsed = new URL(value, window.location.href);
-          if (parsed.protocol === "https:" || parsed.protocol === "http:" || parsed.protocol === "mailto:") {
+          if (
+            parsed.protocol === "https:" ||
+            parsed.protocol === "http:" ||
+            parsed.protocol === "mailto:" ||
+            parsed.protocol === "tel:"
+          ) {
             return parsed.href;
           }
           return null;
         } catch {
           return null;
         }
+      }
+
+      function displayUrl(url) {
+        return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
       }
 
       function createEl(tag, className, text) {
@@ -81,140 +86,149 @@
         document.title = profile.name + " — " + (profile.headline || "Software Engineer");
         document.getElementById("profile-name").textContent = profile.name;
         document.getElementById("profile-headline").textContent = profile.headline || "";
+        document.getElementById("profile-location").textContent = profile.location || "";
         document.getElementById("profile-bio").textContent = profile.bio || "";
-
-        if (profile.availability) {
-          document.getElementById("availability-text").textContent = profile.availability;
-          document.getElementById("availability-pill").hidden = false;
-        }
-
-        const metaRow = document.getElementById("profile-meta");
-        metaRow.replaceChildren();
-        if (profile.education) {
-          const edu = profile.education;
-          metaRow.appendChild(createEl("span", "", edu.degree + ", " + edu.institution + " · " + edu.graduation));
-        }
-        if (profile.location) {
-          metaRow.appendChild(createEl("span", "", profile.location));
-        }
 
         const linksNav = document.getElementById("contact-links");
         linksNav.replaceChildren();
         const links = profile.links || {};
+        const phoneHref = links.phone
+          ? "tel:+1" + String(links.phone).replace(/\D/g, "").replace(/^1/, "")
+          : null;
         const entries = [
-          { label: "Email", href: links.email ? "mailto:" + links.email : null, primary: true },
-          { label: "GitHub", href: links.github },
-          { label: "LinkedIn", href: links.linkedin },
-          { label: "Portfolio Repo", href: links.portfolioRepo }
-        ];
+          links.phone ? { text: links.phone, href: phoneHref } : null,
+          links.email ? { text: links.email, href: "mailto:" + links.email } : null,
+          links.github ? { text: displayUrl(links.github), href: links.github } : null,
+          links.linkedin ? { text: "LinkedIn", href: links.linkedin } : null,
+          links.handshake ? { text: "Handshake", href: links.handshake } : null
+        ].filter(Boolean);
 
         for (const item of entries) {
           const url = safeUrl(item.href);
           if (!url) continue;
-          const a = createEl("a", item.primary ? "link-btn link-btn--primary" : "link-btn", item.label);
+          const span = createEl("span", "contact-item");
+          const a = createEl("a", "", item.text);
           a.href = url;
           if (url.startsWith("http")) {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
           }
-          linksNav.appendChild(a);
+          span.appendChild(a);
+          linksNav.appendChild(span);
         }
 
-        document.getElementById("footer-copy").textContent = "© " + new Date().getFullYear() + " " + profile.name;
+        if (profile.education) {
+          const edu = profile.education;
+          const eduSection = document.getElementById("education-section");
+          const eduContainer = document.getElementById("education-entry");
+          eduContainer.replaceChildren();
+
+          const header = createEl("div", "entry-header");
+          header.appendChild(createEl("h3", "entry-title", edu.institution));
+          if (edu.graduation) {
+            header.appendChild(createEl("span", "entry-date", edu.graduation));
+          }
+          eduContainer.appendChild(header);
+
+          if (edu.degree) {
+            const sub = createEl("div", "entry-subline");
+            sub.appendChild(createEl("span", "entry-role", edu.degree));
+            eduContainer.appendChild(sub);
+          }
+
+          eduSection.hidden = false;
+        }
+
+        document.getElementById("footer-copy").textContent = profile.name;
       }
 
       function renderProjects(projects) {
         const container = document.getElementById("projects-list");
-        const countEl = document.getElementById("projects-count");
         container.replaceChildren();
 
         if (!Array.isArray(projects) || projects.length === 0) {
-          container.appendChild(createEl("p", "state-message", "No projects listed yet."));
-          countEl.textContent = "0 projects";
+          container.appendChild(createEl("p", "state-message", "No projects listed."));
           return;
         }
 
-        countEl.textContent = projects.length + (projects.length === 1 ? " project" : " projects");
-
         for (const project of projects) {
-          const card = createEl("article", "project-card");
+          const entry = createEl("article", "entry");
 
-          const top = createEl("div", "project-top");
-          top.appendChild(createEl("h3", "project-title", project.title));
-          if (project.term) {
-            top.appendChild(createEl("span", "project-term", project.term));
-          }
-          card.appendChild(top);
-
-          const metaParts = [project.role, project.category].filter(Boolean);
-          if (metaParts.length > 0) {
-            card.appendChild(createEl("p", "project-meta", metaParts.join(" · ")));
-          }
-
-          if (project.summary) {
-            card.appendChild(createEl("p", "project-summary", project.summary));
-          }
-
-          if (Array.isArray(project.highlights) && project.highlights.length > 0) {
-            const list = createEl("ul", "project-highlights");
-            for (const point of project.highlights) {
-              list.appendChild(createEl("li", "", point));
-            }
-            card.appendChild(list);
-          }
-
-          if (Array.isArray(project.stack) && project.stack.length > 0) {
-            const tags = createEl("ul", "tag-list");
-            tags.setAttribute("aria-label", "Technologies used");
-            for (const tech of project.stack) {
-              tags.appendChild(createEl("li", "tag", tech));
-            }
-            card.appendChild(tags);
-          }
+          const header = createEl("div", "entry-header");
+          const titleGroup = createEl("div", "entry-title-group");
+          titleGroup.appendChild(createEl("h3", "entry-title", project.title));
 
           const links = project.links || {};
           const demoUrl = safeUrl(links.demo);
           const repoUrl = safeUrl(links.repo);
           if (demoUrl || repoUrl) {
-            const linkRow = createEl("div", "project-links");
+            const linkGroup = createEl("span", "entry-links");
             if (demoUrl) {
-              const a = createEl("a", "", "Live Demo / Showcase ↗");
+              const a = createEl("a", "", "Live ↗");
               a.href = demoUrl;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
-              linkRow.appendChild(a);
+              linkGroup.appendChild(a);
             }
             if (repoUrl) {
-              const a = createEl("a", "", "Repository ↗");
+              const a = createEl("a", "", "GitHub ↗");
               a.href = repoUrl;
               a.target = "_blank";
               a.rel = "noopener noreferrer";
-              linkRow.appendChild(a);
+              linkGroup.appendChild(a);
             }
-            card.appendChild(linkRow);
+            titleGroup.appendChild(linkGroup);
           }
 
-          container.appendChild(card);
+          header.appendChild(titleGroup);
+          if (project.term) {
+            header.appendChild(createEl("span", "entry-date", project.term));
+          }
+          entry.appendChild(header);
+
+          const roleParts = [project.role, project.category].filter(Boolean);
+          const stackText = Array.isArray(project.stack) && project.stack.length > 0
+            ? project.stack.join(", ")
+            : "";
+
+          if (roleParts.length > 0 || stackText) {
+            const sub = createEl("div", "entry-subline");
+            sub.appendChild(createEl("span", "entry-role", roleParts.join(" — ")));
+            if (stackText) {
+              sub.appendChild(createEl("span", "entry-stack", stackText));
+            }
+            entry.appendChild(sub);
+          }
+
+          if (project.summary) {
+            entry.appendChild(createEl("p", "entry-summary", project.summary));
+          }
+
+          if (Array.isArray(project.highlights) && project.highlights.length > 0) {
+            const list = createEl("ul", "entry-bullets");
+            for (const point of project.highlights) {
+              list.appendChild(createEl("li", "", point));
+            }
+            entry.appendChild(list);
+          }
+
+          container.appendChild(entry);
         }
       }
 
       function renderSkills(skills) {
-        const grid = document.getElementById("skills-grid");
-        grid.replaceChildren();
+        const table = document.getElementById("skills-table");
+        table.replaceChildren();
 
         if (!Array.isArray(skills) || skills.length === 0) {
           return;
         }
 
         for (const group of skills) {
-          const box = createEl("div", "skill-group");
-          box.appendChild(createEl("h3", "skill-category", group.category));
-          const list = createEl("ul", "tag-list");
-          for (const item of group.items || []) {
-            list.appendChild(createEl("li", "tag", item));
-          }
-          box.appendChild(list);
-          grid.appendChild(box);
+          const row = createEl("div", "skill-row");
+          row.appendChild(createEl("dt", "skill-label", group.category));
+          row.appendChild(createEl("dd", "skill-values", (group.items || []).join(", ")));
+          table.appendChild(row);
         }
       }
 
@@ -237,7 +251,7 @@
             createEl(
               "p",
               "state-message state-message--error",
-              "Unable to load projects.json (" + (err && err.message ? err.message : "unknown error") + "). Serve this directory over HTTP or view on GitHub Pages."
+              "Unable to load projects.json (" + (err && err.message ? err.message : "unknown error") + "). Serve over HTTP or view on GitHub Pages."
             )
           );
         }

@@ -4,7 +4,7 @@
   "profile": {
     "name": "Tanner Giddens",
     "headline": "Software Engineer · Full-Stack & Backend",
-    "location": "Georgia, USA",
+    "location": "Warner Robins, GA",
     "availability": "Open to Full-Time Software Engineering Roles",
     "targetRoles": [
       "Backend",
@@ -14,15 +14,18 @@
     "education": {
       "degree": "B.S. in Software Engineering",
       "institution": "Kennesaw State University",
-      "graduation": "Fall 2026 (December 15, 2026)"
+      "graduation": "December 2026",
+      "graduationDate": "2026-12-15"
     },
     "bio": "Software Engineering graduate focused on building reliable full-stack applications, real-time web systems, and clean backend APIs with C#/.NET, Python/FastAPI, React, and TypeScript.",
     "links": {
+      "phone": "(478) 918-7131",
       "email": "tannergiddens123@gmail.com",
       "github": "https://github.com/tannergiddens",
       "portfolio": "https://tannergiddens.github.io",
       "portfolioRepo": "https://github.com/tannergiddens/tannergiddens.github.io",
-      "linkedin": "https://www.linkedin.com/in/tannergiddens"
+      "linkedin": "https://www.linkedin.com/in/tanner-giddens-1ab155346/",
+      "handshake": "https://app.joinhandshake.com/profiles/n89qe2"
     }
   },
   "skills": [
@@ -66,7 +69,7 @@
       "role": "Lead Full-Stack Developer & Architect",
       "category": "Industry Project",
       "featured": true,
-      "summary": "Browser-based release management platform built for client Mudhen Games with real-time state updates and automated Trello workflow importing.",
+      "summary": "Client industry engagement delivering a browser-based studio release management platform for Mudhen Games.",
       "highlights": [
         "Architected a full-stack platform using a C#/.NET backend, React/TypeScript frontend, and SignalR for real-time state synchronization.",
         "Built automated Trello board importing to convert studio workflows into structured release milestones.",
@@ -82,8 +85,8 @@
         "Trello API"
       ],
       "links": {
-        "demo": "https://tannergiddens.github.io/mudhen-cday/",
-        "repo": "https://github.com/tannergiddens/mudhen-cday"
+        "demo": null,
+        "repo": "https://github.com/SWEGroupMudhen/Mudhen-Games-Release-Management-Application"
       }
     },
     {
@@ -108,7 +111,7 @@
       ],
       "links": {
         "demo": null,
-        "repo": "https://github.com/tannergiddens"
+        "repo": "https://github.com/syda-ai/syda"
       }
     }
   ]
