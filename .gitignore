@@ -1,0 +1,4 @@
+# Local profile sync & draft outputs (never committed or deployed)
+PROFILE_SYNC.md
+drafts/
+_site/

@@ -48,7 +48,7 @@ jobs:
       - name: Stage static site files
         run: |
           mkdir -p _site
-          cp index.html styles.css projects.json _site/
+          cp index.html styles.css projects.json og-card.png _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
